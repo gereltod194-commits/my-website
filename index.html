@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine?</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background-color: #fff0f5;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .container {
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: all 0.5s ease-in-out;
+    }
+
+    img {
+      width: 300px;
+      height: auto;
+      border-radius: 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      font-size: 36px;
+      color: #d63384;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .button-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      height: 100px;
+      width: 100%;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 15px;
+      color: white;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-weight: bold;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    /* Small Yes Button */
+    #yes {
+      background-color: #28a745;
+      box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+      padding: 10px 20px;
+      font-size: 14px;
+      width: 80px;
+      height: 40px;
+    }
+
+    /* Big No Button */
+    #no {
+      background-color: #ff4444;
+      position: absolute;
+      box-shadow: 0 4px 15px rgba(255, 68, 68, 0.3);
+      z-index: 20;
+      padding: 20px 45px;
+      font-size: 24px;
+      width: 180px;
+      height: 70px;
+    }
+
+    /* Animations for Success State */
+    .success-title {
+      animation: pulse 1.5s infinite alternate;
+      font-size: 42px;
+      color: #ff1493;
+    }
+
+    .bounce {
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); text-shadow: 0 0 10px #ff69b4; }
+      to { transform: scale(1.1); text-shadow: 0 0 20px #ff1493; }
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+      40% {transform: translateY(-30px);}
+      60% {transform: translateY(-15px);}
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      color: #ff69b4;
+      animation: float 5s linear infinite;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: #f00;
+      z-index: 5;
+      animation: fall 3s ease-out forwards;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(-900px) rotate(360deg) scale(1.5); opacity: 0; }
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body id="main-body">
+
+  <div class="container" id="content">
+    <img src="penguin.jpg" alt="Cute Valentine Penguin" id="main-img">
+
+    <h1 id="main-heading">Ennie, will you be my Valentine? ❤️</h1>
+
+    <div class="button-container" id="btn-group">
+      <button id="yes" onclick="showSuccess()">Yes</button>
+      <button id="no">No</button>
+    </div>
+  </div>
+
+  <script>
+    const noButton = document.getElementById("no");
+    let hoverCount = 0;
+
+    function setInitialNoPosition() {
+      const yesRect = document.getElementById("yes").getBoundingClientRect();
+      // Adjust positioning slightly because the No button is now wider
+      noButton.style.left = (yesRect.right + 60) + "px";
+      noButton.style.top = (yesRect.top - 15) + "px";
+    }
+
+    window.onload = setInitialNoPosition;
+
+    noButton.addEventListener("mouseover", () => {
+      hoverCount++;
+
+      if (hoverCount >= 4) {
+        showAngryPage();
+        return;
+      }
+
+      const padding = 50;
+      const maxX = window.innerWidth - noButton.offsetWidth - padding;
+      const maxY = window.innerHeight - noButton.offsetHeight - padding;
+
+      const randomX = Math.floor(Math.random() * (maxX - padding)) + padding;
+      const randomY = Math.floor(Math.random() * (maxY - padding)) + padding;
+
+      noButton.style.left = randomX + "px";
+      noButton.style.top = randomY + "px";
+    });
+
+    function createConfetti() {
+      const colors = ['#ff69b4', '#ff1493', '#ffd700', '#00ced1', '#adff2f'];
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.top = '-10px';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.transform = `skew(${Math.random() * 30}deg)`;
+        confetti.style.animationDuration = (Math.random() * 2 + 1) + 's';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 3000);
+      }
+    }
+
+    function showSuccess() {
+      createConfetti();
+      document.body.innerHTML = `
+        <div class="container">
+          <h1 class="success-title">Yay! See you on the 14th! 🥰</h1>
+          <img src="cool_penguin.jpg" class="bounce" style="width:350px; border: 5px solid white; box-shadow: 0 0 30px rgba(255,105,180,0.5);">
+          <div style="font-size: 24px; color: #ff1493; font-weight: bold; margin-top: 20px;">
+            It's a date! ✨ 🌹 ✨
+          </div>
+        </div>
+      `;
+      setInterval(createHeart, 200);
+    }
+
+    function showAngryPage() {
+      document.body.innerHTML = `
+        <div class="container">
+          <h1 style="color: #ff4444; font-size: 40px;">Hey, stop it!</h1>
+          <img src="angry_penguin.jpg" alt="Angry Penguin" style="width:320px;">
+          <br>
+          <button id="backBtn" style="background-color:#ff0000; width: auto; min-width: 160px; height: 50px; padding: 10px 30px; font-size: 18px;">Okay, sorry</button>
+        </div>
+      `;
+      document.getElementById("backBtn").addEventListener("click", () => location.reload());
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      const symbols = ['❤️', '💖', '💝', '💕', '💘'];
+      heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.top = (window.innerHeight + 50) + 'px';
+      heart.style.fontSize = (15 + Math.random() * 35) + 'px';
+      heart.style.animationDuration = (3 + Math.random() * 4) + 's';
+      heart.style.opacity = Math.random();
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+    
+    setInterval(createHeart, 600);
+  </script>
+
+</body>
+</html>
